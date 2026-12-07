@@ -45,7 +45,7 @@ public interface CustomActivationProvider {
      * any required attributes and throw {@link PowerAuthActivationException} when they are missing.
      *
      * @param identityAttributes Attributes that uniquely identify user with given ID. Never {@code null},
-     *                           but may be empty for {@code DIRECT}/{@code CUSTOM} activations.
+     *                           but may be empty for v4 {@code DIRECT}/{@code CUSTOM} activations.
      * @param context Context for passing parameters between activation provider calls.
      * @return User ID value.
      * @throws PowerAuthActivationException In case of error in custom activation business logic that should terminate the rest of the activation.

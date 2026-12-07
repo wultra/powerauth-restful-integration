@@ -100,12 +100,12 @@ Creates a new activation. The outer body is ECIES-encrypted in `APPLICATION_SCOP
 
 **Request** `ActivationLayer1Request` (decrypted from ECIES):
 
-| Field                | Type                    | Required | Description                                                                                                                                                  |
-|----------------------|-------------------------|----------|--------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| `type`               | `ActivationType`        | ✓        | Activation type: `CODE`, `DIRECT` (or deprecated alias `CUSTOM`).                                                                                            |
-| `identityAttributes` | `Map<String, String>`   | ✓        | Activation-type-specific identity attributes (e.g. `code`, `otp`). Must not be `null`; may be empty (`{}`) for `DIRECT`/`CUSTOM` activations handled by `CustomActivationProvider`. |
-| `customAttributes`   | `Map<String, Object>`   |          | Optional custom attributes passed to `CustomActivationProvider`.                                                                                             |
-| `activationData`     | `EciesEncryptedRequest` | ✓        | ECIES-encrypted layer 2 payload — see `ActivationLayer2Request (v3)`.                                                                                        |
+| Field                | Type                    | Required | Description                                                           |
+|----------------------|-------------------------|----------|-----------------------------------------------------------------------|
+| `type`               | `ActivationType`        | ✓        | Activation type: `CODE`, `DIRECT` (or deprecated alias `CUSTOM`).     |
+| `identityAttributes` | `Map<String, String>`   | ✓        | Activation-type-specific identity attributes (e.g. `code`, `otp`).    |
+| `customAttributes`   | `Map<String, Object>`   |          | Optional custom attributes passed to `CustomActivationProvider`.      |
+| `activationData`     | `EciesEncryptedRequest` | ✓        | ECIES-encrypted layer 2 payload — see `ActivationLayer2Request (v3)`. |
 
 **Response** `ActivationLayer1Response` (re-encrypted by ECIES):
 
