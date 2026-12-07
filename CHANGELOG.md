@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- Allow empty `identityAttributes` in `DIRECT`/`CUSTOM` activation; attribute validation is delegated to `CustomActivationProvider` [(#750)](https://github.com/wultra/powerauth-restful-integration/issues/750)
+
 ### Fixed
 
 - Inaccurate temporary key and vault unlock descriptions in REST API documentation [(#745)](https://github.com/wultra/powerauth-restful-integration/issues/745)

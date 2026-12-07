@@ -62,7 +62,6 @@ import com.wultra.security.powerauth.rest.api.spring.service.oidc.TokenData;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
-import org.springframework.util.CollectionUtils;
 import org.springframework.util.StringUtils;
 
 import java.time.Instant;
@@ -417,7 +416,7 @@ public class ActivationService {
     }
 
     private static void checkIdentityAttributesPresent(final Map<String, String> identity) throws PowerAuthActivationException {
-        if (CollectionUtils.isEmpty(identity)) {
+        if (identity == null) {
             throw new PowerAuthActivationException("Identity attributes are missing for activation.");
         }
     }

@@ -19,6 +19,9 @@
  */
 package com.wultra.security.powerauth.rest.api.model.request;
 
+import com.wultra.security.powerauth.crypto.lib.encryptor.model.v3.EciesEncryptedRequest;
+import com.wultra.security.powerauth.crypto.lib.v4.encryptor.model.request.AeadEncryptedRequest;
+import com.wultra.security.powerauth.rest.api.model.entity.ActivationType;
 import com.wultra.security.powerauth.rest.api.model.request.v4.*;
 import jakarta.validation.*;
 import org.hibernate.validator.messageinterpolation.ParameterMessageInterpolator;
@@ -55,6 +58,23 @@ class ModelValidationTest {
 
         assertThat(violations).extracting(v -> v.getPropertyPath().toString())
                 .contains("type", "identityAttributes", "activationData");
+    }
+
+    @Test
+    void activationLayer1Request_shouldAllowEmptyIdentityAttributes() {
+        com.wultra.security.powerauth.rest.api.model.request.v3.ActivationLayer1Request v3Request =
+                new com.wultra.security.powerauth.rest.api.model.request.v3.ActivationLayer1Request();
+        v3Request.setType(ActivationType.DIRECT);
+        v3Request.setIdentityAttributes(Collections.emptyMap());
+        v3Request.setActivationData(new EciesEncryptedRequest());
+
+        ActivationLayer1Request v4Request = new ActivationLayer1Request();
+        v4Request.setType(ActivationType.DIRECT);
+        v4Request.setIdentityAttributes(Collections.emptyMap());
+        v4Request.setActivationData(new AeadEncryptedRequest());
+
+        assertThat(validator.validate(v3Request)).isEmpty();
+        assertThat(validator.validate(v4Request)).isEmpty();
     }
 
     @Test
