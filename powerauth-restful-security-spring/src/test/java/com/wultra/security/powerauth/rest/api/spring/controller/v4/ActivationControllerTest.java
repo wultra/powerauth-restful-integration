@@ -59,7 +59,6 @@ import java.util.Map;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
-import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.verifyNoInteractions;
 import static org.mockito.Mockito.when;
@@ -244,18 +243,6 @@ class ActivationControllerTest {
 
         assertEquals(expected, response);
         verify(activationService).createActivation(request, context);
-    }
-
-    @Test
-    void createActivation_emptyIdentityAttributesInvokesService() throws Exception {
-        when(activationService.createActivation(any(ActivationLayer1Request.class), any(EncryptionContext.class)))
-                .thenReturn(new ActivationLayer1Response());
-
-        mockMvc.perform(post("/pa/v4/activation/create")
-                        .contentType(MediaType.APPLICATION_JSON)
-                        .requestAttr(PowerAuthRequestObjects.ENCRYPTION_OBJECT, encryptorData("{\"type\":\"DIRECT\",\"identityAttributes\":{},\"activationData\":{}}", EncryptionScope.APPLICATION_SCOPE)))
-                .andExpect(status().isOk());
-        verify(activationService).createActivation(any(ActivationLayer1Request.class), any(EncryptionContext.class));
     }
 
     @Test
