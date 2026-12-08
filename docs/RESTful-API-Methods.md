@@ -231,12 +231,12 @@ Creates a new activation. The outer body is AEAD-encrypted in `APPLICATION_SCOPE
 
 **Request** `ActivationLayer1Request` (decrypted from AEAD):
 
-| Field                | Type                   | Required | Description                                                          |
-|----------------------|------------------------|----------|----------------------------------------------------------------------|
-| `type`               | `ActivationType`       | ✓        | Activation type: `CODE`, `DIRECT` (or deprecated alias `CUSTOM`).    |
-| `identityAttributes` | `Map<String, String>`  | ✓        | Activation-type-specific identity attributes.                        |
-| `customAttributes`   | `Map<String, Object>`  |          | Optional custom attributes passed to `CustomActivationProvider`.     |
-| `activationData`     | `AeadEncryptedRequest` | ✓        | AEAD-encrypted layer 2 payload — see `ActivationLayer2Request (v4)`. |
+| Field                | Type                   | Required | Description                                                                                                                                |
+|----------------------|------------------------|----------|--------------------------------------------------------------------------------------------------------------------------------------------|
+| `type`               | `ActivationType`       | ✓        | Activation type: `CODE`, `DIRECT` (or deprecated alias `CUSTOM`).                                                                          |
+| `identityAttributes` | `Map<String, String>`  | ✓        | Activation-type-specific identity attributes. Must not be `null`; may be empty (`{}`) for `DIRECT`/`CUSTOM` activations handled by `CustomActivationProvider`. |
+| `customAttributes`   | `Map<String, Object>`  |          | Optional custom attributes passed to `CustomActivationProvider`.                                                                           |
+| `activationData`     | `AeadEncryptedRequest` | ✓        | AEAD-encrypted layer 2 payload — see `ActivationLayer2Request (v4)`.                                                                       |
 
 **Response** `ActivationLayer1Response` (re-encrypted by AEAD):
 

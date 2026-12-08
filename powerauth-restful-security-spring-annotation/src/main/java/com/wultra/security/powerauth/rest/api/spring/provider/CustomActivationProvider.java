@@ -41,9 +41,11 @@ public interface CustomActivationProvider {
     /**
      * This method is responsible for looking user ID up based on a provided set of identity attributes.
      * <br><br>
-     * This method is called for the DIRECT (CUSTOM) activation type only.
+     * This method is called for the DIRECT (CUSTOM) activation type only. Implementations must validate
+     * any required attributes and throw {@link PowerAuthActivationException} when they are missing.
      *
-     * @param identityAttributes Attributes that uniquely identify user with given ID.
+     * @param identityAttributes Attributes that uniquely identify user with given ID. Never {@code null},
+     *                           but may be empty for v4 {@code DIRECT}/{@code CUSTOM} activations.
      * @param context Context for passing parameters between activation provider calls.
      * @return User ID value.
      * @throws PowerAuthActivationException In case of error in custom activation business logic that should terminate the rest of the activation.
