@@ -40,6 +40,8 @@ import com.wultra.security.powerauth.rest.api.spring.service.oidc.TokenData;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.EnumSource;
 import org.mockito.ArgumentCaptor;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
@@ -55,6 +57,8 @@ import static org.mockito.Mockito.*;
 
 /**
  * Test for {@link ActivationService} (V4).
+ *
+ * @author Jan Kobersky, jan.kobersky@wultra.com
  */
 @ExtendWith(MockitoExtension.class)
 class ActivationServiceTest {
@@ -117,17 +121,17 @@ class ActivationServiceTest {
         verifyNoInteractions(oidcHandler);
     }
 
-    @Test
-    void createActivation_nullIdentityAttributes_throwsException() {
-        for (ActivationType type : ActivationType.values()) {
-            final ActivationLayer1Request request = activationRequest(type, null);
+    @ParameterizedTest
+    @EnumSource(ActivationType.class)
+    void createActivation_nullIdentityAttributes_throwsException(final ActivationType type) {
+        final ActivationLayer1Request request = activationRequest(type, null);
 
-            final PowerAuthActivationException ex = assertThrows(
-                    PowerAuthActivationException.class,
-                    () -> tested.createActivation(request, encryptionContext())
-            );
-            assertEquals("Identity attributes are missing for activation.", ex.getMessage());
-        }
+        final PowerAuthActivationException ex = assertThrows(
+                PowerAuthActivationException.class,
+                () -> tested.createActivation(request, encryptionContext())
+        );
+
+        assertEquals("Identity attributes are missing for activation.", ex.getMessage());
         verifyNoInteractions(powerAuthClient, activationProvider, oidcHandler);
     }
 
