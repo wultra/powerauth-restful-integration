@@ -170,7 +170,7 @@ class ActivationServiceTest {
                 "codeVerifier", "verifier-1"
         ));
         when(oidcHandler.issueToken(any(OidcActivationContext.class)))
-                .thenReturn(TokenData.builder().userId(USER_ID).claims(Collections.emptyMap()).build());
+                .thenReturn(TokenData.builder().userId(USER_ID).claims(Map.of("claim-1", "value-1")).build());
         when(powerAuthClient.createActivation(any(CreateActivationRequest.class), any(), any()))
                 .thenReturn(createActivationResponse());
         when(powerAuthClient.commitActivation(any(CommitActivationRequest.class), any(), any()))
@@ -180,6 +180,10 @@ class ActivationServiceTest {
 
         assertNotNull(response);
         verify(oidcHandler).issueToken(any(OidcActivationContext.class));
+        final ArgumentCaptor<CreateActivationRequest> captor = ArgumentCaptor.forClass(CreateActivationRequest.class);
+        verify(powerAuthClient).createActivation(captor.capture(), any(), any());
+        assertEquals(USER_ID, captor.getValue().getUserId());
+        assertEquals(Map.of("claim-1", "value-1"), captor.getValue().getAdditionalData());
         verifyNoInteractions(activationProvider);
     }
 
