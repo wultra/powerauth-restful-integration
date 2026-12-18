@@ -376,6 +376,7 @@ public class ActivationService {
         createRequest.setNonce(activationData.getNonce());
         createRequest.setProtocolVersion(encryptionContext.getVersion());
         createRequest.setTimestamp(activationData.getTimestamp());
+        createRequest.setAdditionalData(tokenData.getClaims());
 
         final CreateActivationResponse response = powerAuthClient.createActivation(
                 createRequest,
