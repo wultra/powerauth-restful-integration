@@ -18,6 +18,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- Propagate OIDC token claims as activation additional data in v4 activation service [(#758)](https://github.com/wultra/powerauth-restful-integration/issues/758)
 - Inaccurate temporary key and vault unlock descriptions in REST API documentation [(#745)](https://github.com/wultra/powerauth-restful-integration/issues/745)
 - Missing request encryption annotation for activation rename endpoint [(#735)](https://github.com/wultra/powerauth-restful-integration/issues/735)
 - Reject blank activation name in activation rename [(#739)](https://github.com/wultra/powerauth-restful-integration/issues/739)
